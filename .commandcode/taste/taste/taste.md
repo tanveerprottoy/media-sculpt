@@ -1,0 +1,14 @@
+# Taste
+- Works in a polyglot (multi-language) codebase organized by language subtrees: Go code lives in a `go/` directory, with other languages to be added later each in their own subtree. Confidence: 0.9
+- When scaffolding or creating a directory structure over an existing tree, wants existing files/directories kept as-is — only add what's missing, never remove or rename what's already there. Confidence: 0.9
+- For polyglot projects, prefers hierarchical agent documentation: one root AGENTS.md with just the polyglot intro + language→directory mapping table (kept small since it's always loaded), plus per-language AGENTS.md files inside each language subtree carrying the language-specific instructions (lazy-loaded). Confidence: 0.8
+- Prefers hands-on pairing in this project: the user writes very specific parts with a smaller code radius while the agent handles the surrounding work — this is a learning/practice project, so the agent should leave the user room to write code themselves. Confidence: 0.9
+- Follows the standard Go project layout with `cmd/` and `internal/` package directories (config, http, media, queue, storage, worker, job). Confidence: 0.8
+- Prefers the Go command entrypoint directory named after the project/binary itself (e.g., `cmd/mediasculpt`) rather than a generic name like `cmd/server`. Confidence: 0.7
+- Prefers standard-library-only Go: no third-party dependencies unless explicitly requested. Confidence: 0.9
+- Prefers simple, idiomatic Go — no over-engineering, no Clean/Hexagonal Architecture, no unnecessary abstractions; keep functions small and cohesive and avoid global state. Confidence: 0.9
+- Prefers composition over interfaces unless interfaces provide a clear benefit. Confidence: 0.8
+- Prefers packages grouped by responsibility, not by design pattern. Confidence: 0.8
+- Wants design decisions explained briefly before showing code. Confidence: 0.9
+- Prefers tightly scoped work: assist with one component at a time, generate only the requested amount of code, never the whole application, and don't redesign the project or produce unrelated code. Confidence: 0.9
+- Wants instructions and documentation to be OS-neutral: no `.exe` suffixes, no Windows-only paths, only OS-neutral commands that work everywhere — the user works across Windows, Linux, and macOS, sometimes on the same project. Confidence: 0.9
